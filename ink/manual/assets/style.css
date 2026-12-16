@@ -29,12 +29,12 @@ img{max-width:100%}
 /* ------------------------------ top bar */
 .top{position:sticky;top:0;z-index:50;height:var(--topH);display:flex;align-items:center;gap:12px;padding:0 16px;
   background:var(--paper);border-bottom:var(--line) solid var(--ink)}
-.burger,.prt,.th{background:transparent;border:var(--line) solid var(--ink);border-radius:var(--r1);cursor:pointer;font-family:var(--hand);font-size:19px;line-height:1}
+.burger,.pdf-download,.th{background:transparent;border:var(--line) solid var(--ink);border-radius:var(--r1);cursor:pointer;font-family:var(--hand);font-size:19px;line-height:1}
 .burger{display:none;width:40px;height:36px;padding:0}
 .burger svg{width:24px;height:24px;stroke:var(--ink);stroke-width:2;stroke-linecap:round;fill:none}
-.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--hand);font-size:30px;font-weight:700;line-height:1;white-space:nowrap}
-.brand small{font-size:19px;font-weight:400;color:var(--pencil);margin-left:2px}
-.ink-wordmark{display:block;width:52px;height:auto;flex:none;color:var(--ink)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:var(--hand);font-size:26px;font-weight:700;line-height:1;white-space:nowrap}
+.brand small{font-size:19px;font-weight:400;color:var(--pencil);margin-left:1px}
+.ink-mark{display:block;width:34px;height:34px;flex:none;border:1.4px solid var(--ink);border-radius:9px 7px 9px 6px/7px 9px 6px 9px;object-fit:cover}
 .search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
 .search input{width:100%;height:36px;border:var(--line) solid var(--ink);border-radius:var(--r1);background:transparent;padding:0 12px;font-family:var(--hand);font-size:19px}
 .search input::placeholder{color:var(--pencil)}
@@ -47,9 +47,11 @@ img{max-width:100%}
 .res mark{background:color-mix(in srgb,var(--ink) 18%,transparent);color:inherit;border-radius:3px}
 .res .none{padding:10px;color:var(--pencil);font-family:var(--hand);font-size:19px}
 .themes{display:flex;gap:6px}
-.th,.prt{height:34px;padding:0 11px}
+.th,.pdf-download{height:34px;padding:0 11px}
 .th[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:700}
-.prt:hover,.th:hover{background:var(--wash)}
+.pdf-download{display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none}
+.side .pdf-download{display:none}
+.pdf-download:hover,.th:hover{background:var(--wash)}
 .th[aria-pressed="true"]:hover{background:var(--ink)}
 
 /* ------------------------------ shell */
@@ -83,7 +85,8 @@ main.home-main>*{max-width:900px}
 .chapter{display:flow-root}
 .kick{font-family:var(--hand);font-size:17px;letter-spacing:.18em;color:var(--pencil);margin:0 0 4px}
 .kick span{opacity:.6}
-.ch-head h1,.hero h1{font-family:var(--hand);font-size:62px;line-height:.95;margin:0 0 22px;font-weight:700;text-wrap:balance}
+.ch-head h1{font-family:var(--hand);font-size:52px;line-height:.95;margin:0 0 22px;font-weight:700;text-wrap:balance}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .chapter h2{display:flow-root;font-family:var(--hand);font-size:42px;line-height:1;font-weight:700;margin:56px 0 14px;padding-bottom:6px;position:relative;text-wrap:balance}
 .chapter h2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;border-bottom:var(--line) solid var(--ink);border-radius:0 0 40% 60%/0 0 100% 60%;opacity:.85}
 .chapter h3{font-family:var(--hand);font-size:30px;line-height:1.05;font-weight:700;margin:34px 0 8px}
@@ -158,11 +161,8 @@ td{border-bottom:1px solid var(--faintline);padding:8px 14px 8px 8px;vertical-al
 dfn.term,a.term-ref{font-style:normal;font-weight:700;text-decoration:underline dotted 2px;text-underline-offset:4px;cursor:help}
 a.term-ref{cursor:pointer;font-weight:inherit}
 
-/* What you will learn */
-.learn{display:flow-root;position:relative;margin:0 auto 26px;border:var(--line) solid var(--ink);border-radius:var(--r2);padding:26px 22px 8px;background:var(--wash)}
-.learn .lt{position:absolute;left:16px;top:-14px}
+/* label chip (Quick steps, At a glance and other block labels) */
 .chip{display:inline-block;font-family:var(--hand);font-size:15px;letter-spacing:.16em;font-weight:700;background:var(--ink);color:var(--paper);border-radius:var(--r3);padding:3px 11px 2px}
-.learn p{font-family:var(--hand);font-size:27px;line-height:1.15;font-weight:700;margin:0 0 14px}
 
 /* callouts */
 .callout{margin:24px 0;border:var(--line) solid var(--ink);border-radius:var(--r2);background:var(--paper);overflow:hidden;position:relative}
@@ -196,8 +196,9 @@ a.term-ref{cursor:pointer;font-weight:inherit}
 
 /* controls at a glance */
 .glance{display:flow-root;margin:28px 0;border:var(--line) solid var(--ink);border-radius:var(--r2);padding:16px 18px 14px;background:var(--wash)}
-.glance ul{list-style:none;margin:8px 0 0!important;padding:0!important;max-width:none!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
-.glance li{display:flex;gap:12px;align-items:flex-start;margin:0;background:var(--paper);border:1.4px solid var(--faintline);border-radius:var(--r3);padding:10px 12px}
+/* as many columns as fit: two to five by width, one on a phone */
+.glance ul{list-style:none;margin:8px 0 0!important;padding:0!important;max-width:none!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:10px}
+.glance li{display:flex;gap:12px;align-items:flex-start;margin:0;background:var(--paper);border:1.4px solid var(--faintline);border-radius:var(--r3);padding:8px 11px}
 .gx{display:flex;flex-direction:column;gap:5px;min-width:0}
 .gx .lbl{font-size:21px}
 .gl2{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;align-self:flex-start;max-width:100%;min-width:0}
@@ -230,26 +231,48 @@ picture.loop{display:contents}
 .k-sq:not(.fig-half){--cap:520px}
 .fig figcaption{margin-top:12px;font-family:var(--hand);font-size:21px;line-height:1.15;text-align:center;color:var(--pencil)}
 .fig .cap{display:block}
-.legend{list-style:none;margin:10px 0 0!important;padding:0!important;max-width:none!important;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;color:var(--ink)}
+/* a legend uses as many columns of about 150 px as fit, left-aligned */
+.legend{list-style:none;margin:10px 0 0!important;padding:0!important;max-width:none!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 16px;justify-items:start;text-align:left;color:var(--ink)}
 .legend li{display:flex;gap:7px;align-items:center;margin:0;font-size:20px;line-height:1.1;text-align:left}
-.legend b,.pin{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-family:var(--hand);font-size:19px;font-weight:700;line-height:1}
-.pin{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 2.5px var(--paper),0 1px 6px rgba(0,0,0,.4);pointer-events:none}
-/* one phone-shaped or half-size picture sits beside the text; two in a row sit side by side */
+.legend b,.pin{flex:none;display:flex;align-items:center;justify-content:center}
+.pin{position:absolute;pointer-events:none}
+/* build.py layout_figures: a lone phone-shaped or half-size picture floats beside the text only when enough prose
+   follows it; figures that follow each other share a row; a lone phone screen without text beside it sits beside
+   its own caption and legend. Blocks that need the width start below a float. */
+.glance,.tbl,.steps,.callout,.chapter h2,.chapter h3{clear:both}
 .fig-float{float:right;clear:right;margin:6px 0 18px 30px;width:300px}
 .fig-float.k-land{width:360px}
 .fig-float.k-sq{width:330px}
 .fig-float figcaption{font-size:19px}
-.fig-float .legend{flex-direction:column;align-items:flex-start;gap:5px;font-size:18px}
-.figrow{display:flex;gap:22px;align-items:flex-start;justify-content:center;flex-wrap:wrap;margin:28px auto}
-.figrow .fig{flex:1 1 260px;margin:0;min-width:0;max-width:380px}
+.figrow{display:flex;gap:22px;align-items:flex-start;justify-content:center;flex-wrap:wrap;margin:28px auto;clear:both}
+.figrow .fig{flex:1 1 260px;margin:0;min-width:0;max-width:380px;float:none;clear:none}
 .figrow .fig.k-tall{flex:0 1 300px}
-.figrow .legend{flex-direction:column;align-items:flex-start;gap:5px;font-size:18px}
+.fig.solo-side{display:flex;gap:26px;align-items:center;justify-content:center;flex-wrap:wrap;clear:both}
+.fig.solo-side>.shot,.fig.solo-side>.bay{margin:0;flex:none}
+.fig.solo-side>figcaption{flex:1 1 200px;max-width:320px;margin:0;text-align:left}
+.fig.solo-side .legend{grid-template-columns:1fr;margin:10px 0 0!important}
 /* a shot-tool picture: one scale for all (build.py FIG_PT), so no size word or shape caps it; only the column and the window do */
 .fig.scaled{--cap:9999px;--sw:calc(var(--fw) * var(--figk,1))}
 .fig.scaled .shot{width:min(100%,var(--sw),calc(var(--maxh) * var(--ar,1.5)))}
 .fig-float.scaled{width:min(var(--sw),46%)}
 .figrow .fig.scaled{flex:0 1 var(--sw);max-width:100%}
-@media (min-width:1100px){.fig.scaled{--figk:1.25}}
+@media (min-width:1100px){.fig.scaled:not(.is-loop){--figk:1.25}}   /* a loop's frames are 2x: never past 1.0 CSS px per point */
+/* an app screen sits in a box like the guide's other boxes, so it reads as the app and not the page (owner, 10 Dec 2026);
+   build.py boxes every shot-tool picture, a drawn diagram gets none. The box hugs the screen: 14 px of wash on every side,
+   26 px on top under the label that says where the screen is. --bx is what the box adds to the screen's width. */
+.fig{--bx:calc(28px + 2 * var(--line))}
+.bay{position:relative;margin:0 auto;padding:14px;border:var(--line) solid var(--ink);border-radius:var(--r2);background:repeating-linear-gradient(-45deg,transparent 0 6px,color-mix(in srgb,var(--ink) 13%,transparent) 6px 7px),var(--paper);
+  width:min(100%,calc(var(--sw,var(--nat,780px)) + var(--bx)),calc(var(--cap,9999px) + var(--bx)),calc(var(--maxh) * var(--ar,1.5) + var(--bx)))}
+.bay.lab{padding-top:26px}
+.fig .bay .shot{width:100%}
+.fig .bay .pic{box-shadow:none}
+/* the label may run past a narrow box's right edge (a tiny crop) rather than be cut */
+.where{position:absolute;left:14px;top:-15px;display:inline-block;
+  font-family:var(--hand);font-weight:700;font-size:19px;line-height:1.05;color:var(--ink);border:1.4px solid var(--ink);border-radius:var(--r3);
+  padding:2px 9px;background:var(--paper);white-space:nowrap}
+.fig-inline .bay{margin:0;--cap:300px}
+.fig-float.scaled.boxed{width:min(calc(var(--sw) + var(--bx)),calc(46% + var(--bx)))}   /* the screen keeps the size it had without the box */
+.figrow .fig.scaled.boxed{flex:0 1 calc(var(--sw) + var(--bx))}
 .ph{position:relative;width:min(100%,640px);margin:0 auto;border:2px dashed var(--pencil);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;padding:16px;color:var(--pencil);overflow:hidden;
   background:repeating-linear-gradient(-45deg,transparent 0 11px,color-mix(in srgb,var(--ink) 7%,transparent) 11px 13px)}
 .fig-half .ph,.fig-float .ph{width:100%}
@@ -265,9 +288,10 @@ picture.loop{display:contents}
 .lb-bar button{background:transparent;border:1.6px solid #f4efe3;color:#f4efe3;border-radius:var(--r1);font-family:var(--hand);font-size:20px;padding:3px 14px 2px;cursor:pointer}
 .lb-bar button:hover{background:rgba(255,255,255,.14)}
 .lb-box{flex:1;min-height:0;overflow:auto;padding:0 12px 18px;text-align:center}
+/* never larger than the file's own pixels: --px is its naturalWidth / devicePixelRatio (app.js); "Full size" shows exactly that */
 .lb-box .shot{display:block;margin:0 auto;cursor:zoom-out;
-  width:min(100%,calc(var(--lbh,640px) * var(--ar,1.5)),calc(var(--nat,780px) * 1.6))}
-.lb.full .lb-box .shot{width:var(--nat,780px);max-width:none}
+  width:min(100%,calc(var(--lbh,640px) * var(--ar,1.5)),var(--px,var(--nat,780px)))}
+.lb.full .lb-box .shot{width:var(--px,var(--nat,780px));max-width:none}
 .lb-box .pic{border-color:#f4efe3}
 
 /* prev / next */
@@ -281,17 +305,11 @@ picture.loop{display:contents}
 .pn .next b::after{content:"  →"}
 
 /* home */
-.hero{margin:10px auto 40px}
-.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin:0}
-.hero .acts .go{margin:0}
-.hero h1{font-size:110px;margin:0 0 6px;letter-spacing:.02em}
-.hero .ink-wordmark{width:156px}
-.hero .lede{margin:0 0 20px}
 /* Quick moves strip: the gestures' loops in a row that scrolls sideways */
 .qstrip{margin:40px 0 0}
-.qstrip h2{font-family:var(--hand);font-size:27px;margin:0 0 10px;display:flex;align-items:baseline;gap:12px}
+.qstrip h2{font-family:var(--hand);font-size:20px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px;display:flex;align-items:baseline;gap:12px}
 .qstrip h2 a{text-decoration:none}
-.qstrip h2 small{font-family:inherit;font-size:19px;color:var(--pencil);font-weight:400}
+.qstrip h2 small{font-family:inherit;font-size:17px;letter-spacing:.06em;color:var(--pencil);font-weight:400}
 .qstrip ol{list-style:none;margin:0;padding:0 0 10px;display:grid;grid-auto-flow:column;grid-auto-columns:256px;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
 .qstrip li{scroll-snap-align:start}
 .qstrip li a{display:flex;flex-direction:column;gap:7px;height:100%;text-decoration:none;border:var(--line) solid var(--ink);border-radius:var(--r2);padding:8px;background:var(--paper)}
@@ -302,17 +320,20 @@ picture.loop{display:contents}
 .go{display:inline-block;font-family:var(--hand);font-size:26px;font-weight:700;text-decoration:none;background:var(--ink);color:var(--paper);border:var(--line) solid var(--ink);border-radius:var(--r1);padding:6px 20px 5px;margin:0 10px 8px 0}
 .go.ghost{background:transparent;color:var(--ink)}
 .pmap{scroll-margin-top:70px}
-.pmap h2 small{margin-left:auto;font-size:19px;color:var(--pencil);font-weight:400}
-.pmap h2{font-family:var(--hand);font-size:34px;line-height:1;margin:52px 0 18px;padding-bottom:12px;border-bottom:1.4px solid var(--faintline);display:flex;align-items:center;gap:12px}
-.pn-n{width:44px;height:44px;border:var(--line) solid var(--ink);border-radius:50% 46% 52% 48%;display:flex;align-items:center;justify-content:center;font-size:30px;flex:none}
+.home>.pmap:first-of-type h2{margin-top:6px}
+.pmap h2 small{margin-left:auto;font-size:17px;letter-spacing:.06em;color:var(--pencil);font-weight:400}
+.pmap h2{font-family:var(--hand);font-size:23px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1;margin:48px 0 16px;padding-bottom:9px;border-bottom:1.4px solid var(--faintline);display:flex;align-items:center;gap:12px}
+.pn-n{font-weight:400;color:var(--pencil);flex:none;letter-spacing:0}
 .cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px 20px}
 .cards a{display:flex;flex-direction:column;gap:9px;height:100%;text-decoration:none;color:var(--ink)}
-.th-img{display:block;aspect-ratio:3/2;overflow:hidden;border-radius:12px;border:var(--line) solid var(--ink);background:var(--paper);transition:transform .15s,box-shadow .15s}
-.th-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
-.th-img.fit img{object-fit:contain;object-position:50% 50%}
-.cards a:hover .th-img,.cards a:focus-visible .th-img{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
-.cards a:focus-visible{outline:none}
-.cards .th-img{margin-top:auto}
+.th-img {
+  position:relative;display:block;width:100%;aspect-ratio:3/2;flex:none;min-width:0;
+  background:var(--paper);border:1px solid var(--faintline);border-radius:var(--r1);
+}
+.th-img img {position:absolute;inset:9% 6%;width:88%;height:82%;object-fit:contain;object-position:center}
+.cards a:hover .th-img,.cards a:focus-visible .th-img {border-color:var(--ink)}
+.cards a:focus-visible {outline-offset:4px}
+.cards .th-img {margin-top:auto}
 .cards .ct{display:flex;align-items:baseline;gap:8px;padding:0 2px}
 .cards i{font-style:normal;font-family:var(--hand);font-size:18px;color:var(--pencil);flex:none;min-width:1.2em}
 .cards b{font-family:var(--hand);font-size:23px;line-height:1.05}
@@ -351,13 +372,16 @@ body.nav-open .mpill{display:none}
   .themes .th{padding:0 8px;font-size:17px}
   .mpill{display:flex}
 }
-@media (max-width:900px){.prt{display:none}}
+@media (max-width:960px){
+  .top .pdf-download{display:none}
+  .side .pdf-download{display:flex;margin:8px 10px 14px;width:fit-content;height:40px}
+}
+@media (max-width:1100px){.top:has(.ck-new) .brand small{display:none}}
 @media (max-width:719px){
   .fig{--maxh:70vh}
   .fig-float,.fig-float.k-land,.fig-float.k-sq{float:none;width:auto;margin:24px auto}
   .fig-float figcaption{font-size:21px}
-  .fig-float .legend{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px;font-size:20px}
-  .figrow .legend{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center}
+  .fig.solo-side>figcaption{flex-basis:100%;max-width:none;text-align:center}
 }
 @media (max-width:640px){
   body{font-size:17px}
@@ -369,28 +393,22 @@ body.nav-open .mpill{display:none}
   .search:focus-within,.search:has(.res:not([hidden])){position:absolute;left:10px;right:10px;top:10px;flex:none;z-index:5}
   .search:focus-within input,.search:has(.res:not([hidden])) input{width:100%;height:36px;padding:0 12px 0 34px;cursor:text;color:var(--ink);caret-color:auto;background:var(--paper)}
   .search:focus-within input::placeholder{color:var(--pencil)}
-  .brand{font-size:26px}
+  .brand{font-size:24px}
   .brand span{display:none}
   .themes{gap:4px}
   .th{height:32px;padding:0 7px;font-size:16px}
-  .ch-head h1{font-size:46px}
-  .hero h1{font-size:72px}
-  .hero .lede{font-size:21px}
-  .hero .acts .go{font-size:20px;padding:7px 14px}
+  .ch-head h1{font-size:40px}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
   .cards b{font-size:19px}
   .cards i{font-size:15px}
-  .pmap h2{font-size:28px;margin-top:40px}
+  .pmap h2{font-size:20px;letter-spacing:.12em;margin-top:40px}
   .qstrip ol{grid-auto-columns:200px}
   .qstrip .q-img{height:250px}
   .qstrip .q-pic{max-height:250px}
-  .hero .ink-wordmark{width:104px}
   .go{font-size:22px;padding:5px 14px 4px;margin-right:6px}
   .tbl th,.tbl td{padding-right:8px}
-  .pmap h2{font-size:32px}
   .chapter h2{font-size:34px;margin-top:44px}
   .chapter h3{font-size:27px}
-  .learn p{font-size:24px}
   .lede{font-size:23px}
   .pn{grid-template-columns:1fr}
   .pn .next{grid-column:1}
@@ -398,19 +416,22 @@ body.nav-open .mpill{display:none}
 }
 
 /* ------------------------------ print: one chapter per print, Paper colours, figures kept whole */
-@page{margin:14mm}
+/* Keep room for the printer inside the content box. A zero page margin
+   leaves no browser margin area for the date, page title or URL. */
+@page {margin:0}
+.print-copy {display:none!important}
 @media print{
   :root,:root[data-theme]{--paper:#fff;--ink:#000;--pencil:#555;--graph:#fff;--gr:0%;--wash:#f1efe9;--faintline:#bbb;color-scheme:light}
   html,body{background:#fff!important;background-image:none!important}
-  body{font-size:11.5pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:10.5pt;line-height:1.36;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .top,.side,.scrim,.pn,.anc,.prog,.mpill,.totop,.lb,.go{display:none!important}
-  .shell{display:block;max-width:none}
+  .shell{display:block;max-width:none;padding:11mm 14mm;box-decoration-break:clone;-webkit-box-decoration-break:clone}
   main{padding:0}
   main>*{max-width:none}
   .ch-head h1{font-size:40pt}
   .chapter h2{font-size:24pt;margin-top:20pt}
   .chapter h3{font-size:18pt}
-  .callout,.steps,.glance li,.learn,.fig,.ge,.cards a,.pmap{break-inside:avoid;box-shadow:none!important}
+  .callout,.steps,.glance li,.fig,.ge,.cards a,.pmap{break-inside:avoid;box-shadow:none!important}
   .glance{break-inside:auto}
   h2,h3{break-after:avoid}
   .fig{--maxh:105mm}
@@ -420,9 +441,389 @@ body.nav-open .mpill{display:none}
   .figrow .fig.k-tall{flex:0 1 56mm}
   .fig .pic{box-shadow:none}
   .shot{cursor:default}
-  .pin,.legend b,.lbl,.chip{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pin,.pin::before,.legend b,.legend b::before,.lbl,.chip,.bay{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   a{text-decoration:none}
+  /* Keep the glossary cue within the line even in the compact book. */
+  dfn.term,a.term-ref {
+    text-decoration:underline solid #999 .045em;
+    text-underline-offset:.09em;
+    text-decoration-skip-ink:auto;
+  }
   .c-careful{background:#fff}
   .res{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.side{transition:none}}
+
+/* Optional worked examples stay outside the chapter heading hierarchy. */
+.chapter .try-this {
+  clear:both;scroll-margin-top:calc(var(--topH) + 1rem);
+  margin:1.6em 0;padding:clamp(14px,3vw,22px);
+  border:1px solid var(--ink);border-radius:var(--r1);background:var(--paper);
+}
+.try-this .st {gap:6px 12px;margin-bottom:.6em;break-after:avoid}
+.try-this .st b {font:700 1.05em/1.3 var(--body)}
+.try-this .chip {text-transform:uppercase;letter-spacing:.08em}
+.chapter .try-this > ol {padding-inline-start:1.45em;margin-bottom:0}
+.try-this > ol > li {padding-left:.32em;line-height:1.5;break-inside:avoid}
+.try-this > ol > li + li {margin-top:.7em}
+.try-this > ol > li::marker {font:650 .88em var(--body);font-variant-numeric:tabular-nums}
+.try-this :is(p,ol) .lbl {font:inherit;font-weight:650;border:0;background:none;padding:0}
+.chapter .try-this > figure.fig:last-child {margin-bottom:0}
+
+/* Feature pages, diagrams and compact navigation */
+.chapter {container-type:inline-size}
+.chapter .ch-head h1 {margin:8px 0 14px}
+.chapter .kick,.chapter .glance .chip {
+  font:600 12px/1.4 var(--body);letter-spacing:.11em;color:var(--pencil);
+  background:none;border:0;padding:0
+}
+.chapter .lbl {border:none;background:none;border-radius:0;padding:0;font:inherit;font-weight:650}
+.seq-overview {
+  display:grid;grid-template-columns:1fr;gap:24px;
+  margin:26px 0 36px;align-items:start
+}
+.chapter .seq-overview > .fig {display:block;width:100%;margin:0 auto;max-width:330px}
+.chapter .seq-overview > .fig .shot {margin:auto}
+.seq-overview #fig-overview figcaption {display:none}
+.chapter .seq-overview .solo-side figcaption {max-width:100%;text-align:left}
+.chapter .seq-overview > .fig .bay {margin:auto}
+.chapter .fig .pic {box-shadow:none;border:1px solid var(--faintline);border-radius:8px}
+.chapter .glance {margin:24px 0;border:none;background:none;padding:0}
+.chapter .glance .gt {display:block;line-height:1;margin:0;padding:0}
+.chapter .glance .gt b {display:none}
+.chapter .glance ul {display:block;border-top:1px solid var(--ink)}
+.chapter .glance li {display:flex;border:none;border-bottom:1px solid var(--faintline);border-radius:0;padding:9px 0;margin:0;background:none}
+.chapter .glance .gx {flex:1;gap:2px;overflow-wrap:anywhere}
+.chapter .glance .gl2 {font:650 16px/1.35 var(--body)}
+.chapter .glance .gd {font:400 15px/1.4 var(--body)}
+@container (min-width:540px){
+  .seq-overview {grid-template-columns:minmax(0, .91fr) minmax(0, 1fr);gap:clamp(22px,5cqi,46px)}
+}
+@container (max-width:539px){
+  .chapter .seq-overview > .fig {max-width:min(100%, 36svh)}
+  .chapter .glance .gx {display:grid;grid-template-columns:31% 1fr;gap:12px}
+  .chapter .glance .gl2 {font-size:15px}
+}
+.chapter h2 {margin:44px 0 16px;font-size:clamp(32px,5.5cqi,40px);padding:16px 0 0;border-top:1px solid var(--faintline)}
+.chapter h2::after {display:none}
+.chapter h3 {font:650 1.08em/1.35 var(--body);margin:26px 0 8px;position:relative}
+.chapter .fig figcaption {font:400 15px/1.45 var(--body);max-width:58ch;margin:10px auto 0;text-align:left}
+.chapter .fig {margin:22px auto}
+
+/* One paper surface and one ink edge, shared by every native UI crop. */
+.chapter .fig[data-shot^="pilot/"] {
+  --frame-width: 470px;
+  max-width:var(--frame-width);
+  margin:24px auto;
+}
+.chapter .fig[data-shot^="pilot/"] .shot {
+  width:100%;
+  padding:clamp(8px,1.4vw,14px);
+  background:var(--paper);
+  border:1.6px solid var(--ink);
+  border-radius:var(--r1);
+  box-shadow:3px 3px 0 var(--ink);
+}
+.chapter .fig[data-shot^="pilot/"] .pic {
+  border:0;
+  box-shadow:none;
+  border-radius:0;
+  background:transparent;
+}
+.chapter .fig figcaption {
+  margin:10px auto 0;
+  color:var(--pencil);
+  text-align:left;
+  font:400 15px/1.45 var(--body);
+}
+/* Keep the offset ink edge when printing without background graphics. */
+@media print {
+  .chapter .fig[data-shot^="pilot/"] .shot {
+    box-shadow:none;
+    border-right-width:4.6px;
+    border-bottom-width:4.6px;
+  }
+}
+.chapter #fig-overview {margin:0 auto}
+.chapter #fig-overview .shot {padding:6px}
+
+/* The image grid cell, excluding frame padding, is the coordinate system. */
+.chapter .fig .shot:has(.pin) {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto;
+}
+.chapter .shot:has(.pin) > :is(.pic,.pin) {grid-area:1 / 1 / 2 / 2}
+.chapter .fig .pin, .chapter .fig .legend b {
+  width:18px;height:18px;
+  font:650 12px/1 var(--body);
+  font-variant-numeric:tabular-nums;
+  background:var(--ink);color:var(--paper);
+  border-radius:4px;
+  print-color-adjust:exact;
+  -webkit-print-color-adjust:exact;
+}
+/* Anchor the arrow tip at the edge of the target, away from its value. */
+.chapter .fig .pin {transform:translate(29px,-50%)}
+.chapter .fig .pin::after {
+  content:"";position:absolute;right:100%;top:calc(50% - 6px);
+  width:29px;height:12px;background:var(--ink);
+  clip-path:polygon(0 50%,10px 0,10px 41%,100% 41%,100% 59%,10px 59%,10px 100%);
+}
+/* Equal-size close-ups keep the two ways to play macros together. */
+.chapter .figrow:has(#fig-xy-pad-detail) {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  max-width:470px;gap:clamp(12px,3vw,22px);margin:24px auto;
+}
+.chapter :is(#fig-macro-knobs,#fig-xy-pad-detail) {width:100%;max-width:none;margin:0}
+.chapter :is(#fig-macro-knobs,#fig-xy-pad-detail) figcaption {
+  text-align:center;font-weight:600;color:var(--ink);
+}
+.chapter .fig figcaption:has(.legend) {margin-top:16px}
+.chapter .fig figcaption:has(.legend) .cap {display:none}
+.chapter .fig .legend {
+  order:-1;display:flex;flex-wrap:wrap;gap:8px 18px;margin:0!important;
+}
+.chapter .fig .legend li {
+  font:500 14px/1.35 var(--body);margin:0;gap:6px;align-items:center;
+}
+@media (max-width:480px) {
+  #fig-macro-column .legend, #fig-chain .legend {display:grid;grid-template-columns:1fr}
+}
+/* Enlarging the image gives an unobstructed view of every cell. */
+.lb .shot .pin {display:none}
+
+/* Chapter navigation follows the reading column, including in split view. */
+@media screen {
+  .pn {
+    container-type:inline-size;
+    display:flex;justify-content:center;gap:12px;margin-top:24px;
+  }
+  .pn a {
+    display:flex;align-items:center;gap:8px;min-width:0;min-height:44px;
+    padding:6px 14px;white-space:nowrap;border:1px solid var(--ink);
+    border-radius:var(--r1);box-shadow:2px 2px 0 var(--ink);
+    font:700 21px/1.1 var(--hand);
+  }
+  .pn .prev b::before,.pn .next b::after {content:none}
+  .pn .prev::before {content:"←"}
+  .pn .next::after {content:"→"}
+  .pn small,.pn b {
+    font:inherit;letter-spacing:normal;text-transform:none;color:inherit;
+    overflow:hidden;text-overflow:ellipsis;
+  }
+  /* Keep both direction and destination in the accessible link name. */
+  @container (width < 460px) {
+    .pn b {position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+  }
+  @container (width >= 460px) {
+    .pn small {position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+  }
+}
+.chapter h3 {
+  font:700 1.4rem/1.1 var(--hand);
+  margin:1.15em 0 .4em;
+  text-wrap:balance;
+}
+.chapter .tbl {margin:1.2em 0 1.6em;max-width:66ch}
+.chapter table {width:100%;line-height:1.45;font-size:1rem}
+.chapter th,.chapter td {padding:.58em .6em;overflow-wrap:anywhere}
+.chapter th {font:700 1.2rem/1.1 var(--hand);letter-spacing:normal;background:var(--wash)}
+.chapter table:has(th:nth-child(2)):not(:has(th:nth-child(3))) :is(th,td):first-child {width:clamp(6.6rem,26%,10rem)}
+.chapter td:first-child {font-weight:650}
+.chapter tr {break-inside:avoid}
+.chapter .callout {
+  max-width:66ch;margin:1.35em 0;padding:.85em 1em;
+  background:var(--paper);border:0;border-left:3px solid var(--ink);
+  border-radius:0;break-inside:avoid;
+}
+.chapter .callout .ch {
+  padding:0;border:0;font:700 1.25rem/1.15 var(--hand);color:var(--ink);
+}
+.chapter .callout .ch svg {width:1em;height:1em}
+.chapter .callout .cb {
+  padding:0;margin:.4em 0 0;border:0;font:400 1rem/1.5 var(--body);color:var(--ink);
+}
+.chapter .callout .cb p {margin:0}
+.chapter .c-careful {outline:1px solid var(--ink);outline-offset:-1px;border-left-width:5px}
+.chapter .c-why {border-left:2px dashed var(--pencil);background:var(--wash)}
+.chapter #fig-dcw {max-width:660px}
+.chapter #fig-dcw .shot {padding:0;overflow:hidden}
+.chapter #fig-dcw figcaption {color:var(--ink)}
+
+.chapter .fig .bay {
+  background:var(--paper);padding:clamp(7px,1.3vw,14px);
+  border:1.6px solid var(--ink);border-radius:var(--r1);box-shadow:3px 3px 0 var(--ink);
+}
+.chapter .bay .where {
+  position:static;display:block;white-space:normal;
+  font:600 14px/1.3 var(--body);padding:0 0 7px;border:0;
+}
+.chapter .fig .bay .pic {border:0;border-radius:0}
+.chapter .fig .legend + .cap,.chapter .fig .legend:not(:only-child) {padding-top:6px!important}
+.chapter .seq-overview .glance {margin:0}
+
+.chapter .fig.solo-side:has(.legend) {flex-wrap:wrap}
+.chapter .fig[data-shot^="pilot/"] .shot {overflow:hidden}
+.chapter .glance .gp + .gx {display:flex}
+@media print {
+  .chapter {container-type:normal}
+  .seq-overview {display:block}
+  .chapter .fig .bay {box-shadow:none;border-right-width:4px;border-bottom-width:4px}
+}
+
+/* Unboxed figures share the same ink edge without an extra labelled frame. */
+.chapter .fig:not(.boxed):not([data-shot^="pilot/"]) .pic {
+  border:1.6px solid var(--ink);
+  border-radius:var(--r1);
+  box-shadow:3px 3px 0 var(--ink);
+}
+.chapter .glance .gp {width:36px}
+.chapter .glance .gp img {border-radius:0}
+@media print {
+  .chapter .fig:not(.boxed):not([data-shot^="pilot/"]) .pic {
+    box-shadow:none;border-right-width:4px;border-bottom-width:4px;
+  }
+}
+.chapter .fig.scaled:not(.solo-side):not([data-shot^="pilot/"]) figcaption {
+  max-width:min(100%,var(--sw),calc(var(--maxh) * var(--ar,1.5)));
+}
+@media print {
+  .chapter .tbl {overflow:visible}
+  .chapter tr,.chapter .try-this li {break-inside:avoid}
+  .chapter .try-this .st {break-after:avoid}
+}
+@media print {
+  .chapter {display:block}
+  .chapter :is(p,ol,ul) {max-width:none;orphans:2;widows:2}
+  .chapter p {margin-bottom:2.5mm}
+  .chapter .kick {font-size:8pt}
+  .chapter .ch-head h1 {font-size:26pt;margin:2mm 0 3mm}
+  .chapter h2 {font-size:18pt;margin:5mm 0 2mm;padding:2mm 0 0}
+  .chapter h3 {font-size:14pt;margin:4mm 0 2mm}
+  .chapter table {font-size:10pt;line-height:1.3}
+  .chapter th,.chapter td {padding:.3em .42em;overflow-wrap:normal;word-break:normal}
+  .chapter .tbl {margin:3mm 0;max-width:none;break-inside:auto}
+  .chapter th {font-size:11pt;background:none;border-top:1px solid}
+  .chapter p:has(+.tbl) {break-after:avoid}
+  .chapter .seq-overview {
+    display:grid;grid-template-columns:42% 1fr;gap:6mm;align-items:start;
+    margin:4mm 0;break-inside:auto;
+  }
+  .chapter .seq-overview > .fig {max-width:100%;--maxh:148mm}
+  .chapter .glance {display:block;margin:4mm 0;break-inside:auto}
+  .chapter .glance .gt {break-after:avoid}
+  .chapter .glance li {padding:1.3mm 0}
+  .chapter .glance .gx {display:grid;grid-template-columns:27% 1fr;gap:3mm}
+  .chapter .seq-overview .glance .gx {display:flex;flex-direction:column;gap:0}
+  .chapter .glance .gl2,.chapter .glance .gd {font-size:10pt;line-height:1.25}
+  .chapter .try-this {padding:3mm 4mm;margin:4mm 0;break-inside:auto;box-decoration-break:clone}
+  .chapter .try-this .chip {background:none;color:inherit;padding:0}
+  .chapter .try-this > ol > li {line-height:1.35}
+  .chapter .try-this > ol > li + li {margin-top:1.6mm}
+  .chapter .fig {margin-block:3mm;--maxh:84mm;--bx:0px}
+  .chapter .figrow {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm;margin:3mm auto;break-inside:auto}
+  .chapter .figrow .fig {width:100%;margin:0;--maxh:82mm}
+  .chapter .figrow .fig:last-child:nth-child(odd) {grid-column:1 / -1;justify-self:center}
+  .chapter .ch-head {break-after:avoid;break-inside:avoid}
+  .chapter .ch-head + p {break-inside:avoid}
+  .chapter .try-this .fig {--maxh:75mm}
+  .chapter .fig figcaption,.chapter .fig .cap {font-size:9pt;line-height:1.3;margin-top:1.5mm}
+  .chapter .fig :is(.bay,.shot,.pic) {
+    padding:0!important;border:none!important;border-radius:0!important;
+    box-shadow:none!important;background:none!important;
+  }
+  /* Use the still Paper artwork even when the page is in Dark or Blue. */
+  .chapter :is(.shot,.gp) > :is(img:not(.print-copy),picture,.loop-play) {display:none!important}
+  .chapter .print-copy {display:block!important;filter:grayscale(1) contrast(1.8)}
+  .home .th-img,.home .qstrip,.home .loop-play {display:none}
+}
+@media print {
+  .home {columns:2;column-gap:8mm}
+  .home h1.vh {
+    column-span:all;position:static;width:auto;height:auto;clip:auto;
+    display:flex;align-items:center;justify-content:center;gap:7mm;margin:0 0 5mm;text-align:center;overflow:visible;
+    font:700 38pt/.95 var(--hand);
+  }
+  .home .book-mark {width:27mm;height:27mm;border:1pt solid;border-radius:20%;filter:grayscale(1)}
+  .home h1 small {display:block;font:400 22pt/1 var(--hand);margin-top:1mm}
+  .home .pmap h2 {margin:2mm 0 1mm;padding-bottom:.5mm;font-size:11pt;letter-spacing:.07em}
+  .home .pmap h2 small,.home .cards li.seen i::after {display:none}
+  .home .cards {display:block}
+  .home .cards li {margin-bottom:.55mm}
+  .home .cards b,.home .cards i {font:500 10pt/1.15 var(--body)}
+  .home .pn-n {font-size:10pt}
+  .chapter .gloss {columns:2;column-gap:8mm;margin:3mm 0;font-size:10pt;line-height:1.28}
+  .gloss .gl {margin:3mm 0 1mm;font-size:16pt;break-after:avoid}
+  .gloss .ge {padding:1.6mm 0}
+  .gloss .ge dt {font-size:13pt}
+  .gloss .seen {font:400 9pt/1.3 var(--body)}
+  .chapter .lede {font-size:13pt}
+}
+
+/* The guide index opens as a directory. Only the screen view can switch to covers. */
+.directory {display:none}
+@media screen {
+  .home-main {container-type:inline-size}
+  .home-main .home > h1 {display:none}
+  .directory {display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px 16px;margin-bottom:28px}
+  .directory h1 {font:700 clamp(38px,6cqi,54px)/1 var(--hand);margin:0}
+  .directory-links {grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 24px;font:500 15px/1.4 var(--body)}
+  .directory-links a {text-underline-offset:.2em;text-decoration-color:var(--pencil)}
+  .directory-links a:hover {text-decoration-color:currentColor}
+  .view-switch:not([hidden]) {display:flex;align-items:stretch;border:var(--line) solid;border-radius:var(--r1);overflow:hidden;background:var(--paper)}
+  .view-switch button {display:flex;align-items:center;gap:6px;cursor:pointer;background:none;border:0;padding:8px 12px;font:700 18px/1.15 var(--hand)}
+  .view-switch button:hover {background:var(--wash)}
+  .view-switch button[aria-pressed=true] {color:var(--paper);background:var(--ink)}
+  .view-switch button:focus-visible {outline-offset:-4px}
+  .view-switch svg {width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+  .section-link {display:flex;align-items:baseline;gap:10px;padding:7px 10px;border-radius:var(--r3);font:500 15px/1.4 var(--body);text-decoration:none}
+  .section-link span {flex:none;width:1.4em;font:400 17px/1 var(--hand);text-align:right;color:var(--pencil)}
+  .section-link:hover {background:var(--wash)}
+  .side .pdf-download + .section-link {margin-top:10px}
+  .section-link + .s-home {border-top:1px solid var(--faintline);margin-top:12px;padding-top:12px;border-radius:0}
+  .home .pmap {scroll-margin-top:0}
+  .home .pmap:focus {outline:none}
+  .home .pmap:target h2 {border-color:var(--ink)}
+  .home.pictures .pmap h2 {text-transform:none;letter-spacing:normal;font-size:28px;align-items:baseline}
+  .home.pictures .pmap h2 small {font-size:16px;letter-spacing:0}
+  .home.pictures .cards {gap:24px 18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home.pictures .cards a {gap:10px}
+  .home.pictures .th-img {order:-1;margin-top:0}
+  .home.pictures .ct {gap:6px;line-height:1.2}
+  .home.pictures .ct b {font-size:20px;text-wrap:pretty}
+  .home.pictures .ct i {font-size:17px}
+  .home.pictures .seen i::after {content:none}
+  .home.pictures .seen .ct::after {content:"✓";margin-left:auto;color:var(--pencil);font:700 16px var(--hand)}
+  .home:not(.pictures) :is(.qstrip,.th-img,h2 small) {display:none}
+  .home:not(.pictures) .pmap {break-inside:avoid;padding:0 0 26px}
+  .home:not(.pictures) .pmap h2 {font:700 26px/1.12 var(--hand);letter-spacing:normal;text-transform:none;padding:0 0 7px;margin:0 0 5px;gap:10px;align-items:baseline;border-color:var(--pencil)}
+  .home:not(.pictures) .pn-n {font-size:19px;text-align:right;width:1.45em}
+  .home:not(.pictures) .cards {display:block}
+  .home:not(.pictures) .cards a {display:block;padding:6px 0;border-radius:var(--r3)}
+  .home:not(.pictures) .cards a:is(:hover,:focus-visible) {background:var(--wash)}
+  .home:not(.pictures) .cards a:focus-visible {outline:1.5px dashed var(--ink)}
+  .home:not(.pictures) .ct {gap:10px;padding:0 4px 0 0}
+  .home:not(.pictures) .ct b {font:500 16px/1.35 var(--body)}
+  .home:not(.pictures) .ct i {font-size:18px;text-align:right;width:1.53em}
+  .home:not(.pictures) .seen i::after {content:none}
+  .home:not(.pictures) .seen .ct::after {content:"✓";margin-left:auto;color:var(--pencil);font:700 16px var(--hand)}
+  @container (min-width:640px) {
+    .home:not(.pictures) {columns:2;column-gap:clamp(28px,5cqi,52px)}
+    .home.pictures .cards {grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @container (max-width:410px) {
+    .home.pictures .cards {gap:20px 12px}
+    .home.pictures .ct b {font-size:18px}
+    .home.pictures .ct {padding:0;gap:4px}
+  }
+  @container (max-width:500px) {
+    .directory {gap:14px 8px;margin-bottom:24px}
+    .directory h1 {font-size:clamp(26px,9cqi,38px)}
+    .directory-links {gap:8px 14px;font-size:14px}
+    .view-switch button {padding:10px 8px;font-size:16px}
+    .view-switch svg {display:none}
+    .home:not(.pictures) .cards a {padding:9px 0}
+    .home.pictures .pmap h2 small {display:none}
+  }
+}

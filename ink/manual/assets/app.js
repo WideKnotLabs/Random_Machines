@@ -73,15 +73,6 @@
   setTheme(root.getAttribute('data-theme') || 'paper', false);
   loopButtons();
 
-  /* print always uses Paper (colours and picture variants), then puts the reader's theme back */
-  var beforePrint = null;
-  window.addEventListener('beforeprint', function () {
-    if (beforePrint === null) { beforePrint = root.getAttribute('data-theme') || 'paper'; setTheme('paper', false); }
-  });
-  window.addEventListener('afterprint', function () {
-    if (beforePrint !== null) { setTheme(beforePrint, false); beforePrint = null; }
-  });
-
   /* drawer on narrow screens */
   var burger = document.getElementById('burger');
   function nav(open) {
@@ -94,7 +85,7 @@
   var mpill = document.getElementById('mpill');
   if (mpill) mpill.addEventListener('click', function () { nav(true); var on = document.querySelector('.part li.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'center' }); });
   var side = document.getElementById('side');
-  if (side) side.addEventListener('click', function (e) { if (e.target.closest('.toc a')) nav(false); });
+  if (side) side.addEventListener('click', function (e) { if (e.target.closest('.toc a,.section-link')) nav(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { nav(false); hideRes(); if (q && document.activeElement === q) q.blur(); } });
 
   /* chapters read so far (kept in this browser only) */
@@ -107,6 +98,46 @@
   }
   var marked = document.querySelectorAll('li[data-slug]');
   for (var m = 0; m < marked.length; m++) if (seen.indexOf(marked[m].dataset.slug) >= 0) marked[m].classList.add('seen');
+
+  // Keep the last visit separate from the set of chapters already read.
+  if (curLi) {
+    try { localStorage.setItem('ink-guide-last', curLi.dataset.slug); } catch (e) {}
+  }
+  var directory = document.querySelector('.directory');
+  if (directory) {
+    var home = document.querySelector('article.home');
+    var switcher = directory.querySelector('.view-switch');
+    var last, previous;
+    try {
+      last = localStorage.getItem('ink-guide-last');
+      previous = sessionStorage.getItem('ink-guide-view');
+    } catch (e) {}
+    var lastItem = Array.from(home.querySelectorAll('li[data-slug]')).find(function (item) {
+      return item.dataset.slug === last;
+    });
+    if (lastItem) {
+      var resume = directory.querySelector('.last-chapter');
+      resume.href = lastItem.querySelector('a').href;
+      resume.textContent = 'Last opened · ' + lastItem.querySelector('b').textContent;
+      resume.hidden = false;
+    }
+    function setView(view) {
+      home.classList.toggle('pictures', view === 'pictures');
+      switcher.querySelectorAll('button').forEach(function (b) {
+        b.setAttribute('aria-pressed', b.dataset.view === view ? 'true' : 'false');
+      });
+    }
+    switcher.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      setView(b.dataset.view);
+      try { sessionStorage.setItem('ink-guide-view', b.dataset.view); } catch (err) {}
+    });
+    var requestedView = new URLSearchParams(location.search).get('view');
+    if (requestedView === 'list' || requestedView === 'pictures') previous = requestedView;
+    setView(previous === 'pictures' ? 'pictures' : 'list');
+    switcher.hidden = false;
+  }
 
   /* reading progress and back to top */
   var prog = document.querySelector('#prog i'), totop = document.getElementById('totop'), tick = false;
@@ -136,6 +167,11 @@
     var im = c.querySelector('img'); if (im) im.removeAttribute('loading');
     var cp = c.querySelectorAll('.ck-pin,.loop-play'); for (var q = 0; q < cp.length; q++) cp[q].remove();
     lbBox.innerHTML = ''; lbBox.appendChild(c); lbBox.scrollTop = 0;
+    /* the picture's own pixels in CSS px: the viewer never stretches it past them */
+    if (im) {
+      var own = function () { if (im.naturalWidth) c.style.setProperty('--px', (im.naturalWidth / (window.devicePixelRatio || 1)) + 'px'); };
+      if (im.complete) own(); else im.addEventListener('load', own);
+    }
     var fig = shot.closest('figure'), cap = fig && fig.querySelector('.cap');
     lbCap.textContent = cap ? cap.textContent : '';
     lb.classList.remove('full'); lbZoom.textContent = 'Full size';
