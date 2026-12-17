@@ -179,6 +179,9 @@ def shell(*, title, description, canonical, up, body, script='', draft=False):
       <ul class="footer__links">
         <li><a href="{TESTFLIGHT}" rel="noopener">INK Synth beta</a></li>
         <li><a href="{up}ink/manual/">INK Synth manual</a></li>
+        <li><a href="{up}ink/support/">INK Support</a></li>
+        <li><a href="{up}ink/privacy/">INK Privacy policy</a></li>
+        <li><a href="{up}ink/licences/">INK Licences</a></li>
         <li><a href="{up}rmxy-1/">RMXY-1</a></li>
         <li><a href="mailto:wideknotlabs@gmail.com">Contact</a></li>
       </ul>

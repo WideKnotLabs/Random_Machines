@@ -1,0 +1,12 @@
+.ink-page .info { max-width: 720px; overflow-wrap: anywhere; line-height: 1.65; }
+.info .packs__lede { margin-bottom: 32px; color: var(--ink); }
+.info h2 { font: 700 32px/1.1 var(--hand); margin: 36px 0 12px; }
+.info p + p { margin-top: 12px; }
+.info a:not(.ink-btn) { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
+.info .faq details { border-color: var(--ink); }
+.info .faq summary { font: 700 23px/1.18 var(--hand); }
+.info .faq details > div { color: var(--ink); }
+.info pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 15px/1.55 var(--body); }
+.info address { font-style: normal; }
+.info .date { font-size: .9rem; }
+@media (max-width: 520px) { .ink-page .nav__links a { font-size: 17px; } }
